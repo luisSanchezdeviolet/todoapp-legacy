@@ -8,5 +8,6 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'todoapp';
+  welcome = 'todoapp';
+  tasks = ['instalar el angular cli', 'Crear proyecto', 'Crear componentes'];
 }
