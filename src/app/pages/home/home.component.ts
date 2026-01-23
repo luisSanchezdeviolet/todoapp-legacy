@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { NgFor } from '@angular/common';
+import { NgFor, JsonPipe } from '@angular/common';
 
 import {Task} from '../../models/task.model';
 
 @Component({
   selector: 'app-home',
-  imports: [NgFor],
+  imports: [NgFor, JsonPipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -39,5 +39,19 @@ export class HomeComponent {
 
   deleteTask(i: number) {
     this.tasks.update((tasks) =>  tasks.filter((task, position) => position !== i));
+  }
+
+  updateTask(i: number) {
+    this.tasks.update((tasks) => { 
+      return tasks.map((task, position) => {
+        if(position === i) {
+          return {
+            ...task,
+            completed: !task.completed
+          }
+        }
+        return task;
+      })
+    })
   }
 }
