@@ -14,22 +14,22 @@
 
     <p>Hola soy {{name()}} y mi edad es {{age}}</p>
     <hr>
-    <img [src]="person.avatar" alt="">
-    <input type="number" [value]="person.age">
+    <img [src]="person().avatar" alt="">
+    <input type="number" [value]="person().age">
     <button [disabled]="disabled">Click me</button>
 
-    <p>person: {{person.name}}</p>
+    <p>person: {{person().name}}</p>
 
 
     <hr>
     <button (click)="clickHandler()">click me</button><br>
     <button (dblclick)="clickHandler()">double me</button>
     <p>Change</p>
-    <input type="number" [value]="person.age" (change)="changeHandler($event)">
+    <input type="number" [value]="person().age" (change)="changeHandler($event)">
     <p>Keydown</p>
-    <input type="text" [value]="person.name" (keydown)="keyDownHandler($event)">
+    <input type="text" [value]="person().name" (keydown)="keyDownHandler($event)">
     <p>Keydown</p>
-    <input type="text" [value]="person.name" (keydown.shift.t)="clickHandler()">
+    <input type="text" [value]="person().name" (keydown.shift.t)="clickHandler()">
     <hr>
 
     <p>Total: {{tasks().length}}</p>
@@ -41,4 +41,50 @@
 
     <h1>Signals</h1>
     <input type="text" [value]="name()" (change)="changeHandler($event)">
+
+
+    <hr>
+    <div *ngIf="1 === 1">my content</div>
+    <hr>
+    <div *ngIf="name() === 'Fernando'">text conditional</div>
+
+    <hr>
+    <input type="number" [value]="person().age" (change)="changeAge($event)">
+    <div *ngIf="person().name === 'Fer' && person().age > 25; else elseBlock">soy mayor</div>
+
+    <ng-template #elseBlock>
+        Soy fer y soy menor de 25
+    </ng-template>
+
+    <hr>
+    <input type="text" [value]="person().name" (change)="changeName($event)">
+    <div [ngSwitch]="person().name">
+        <p *ngSwitchCase="'Fer'">Yo soy fer</p>
+        <p *ngSwitchCase="'Luis'">Yo soy Luis</p>
+        <p *ngSwitchCase="'Fernando'">Yo soy Fernando</p>
+        <p *ngSwitchDefault="'Default'">Yo soy Default</p>
+    </div>
+
+    <hr>
+    <input type="color" [formControl]="colorCtrl">
+    <p>Color: {{colorCtrl.value}}</p>
+
+
+    <svg>
+        <g>
+            <rect x="0" y="0" height="100" width="100" [attr.fill]="colorCtrl.value" />
+        </g>
+    </svg>
+
+
+    <hr>
+    <input type="number" [formControl]="widthCtrl" >
+    <span class="box" [style.width.px]="widthCtrl.value"></span>
+
+    <hr>
+    <p>
+        <input type="text" [formControl]="nameCtrl"> <br>
+        <span class="message-error" [class.show]="nameCtrl.invalid && nameCtrl.touched">Nombre invalido</span>
+    </p>
+    <input type="text">
 </div>

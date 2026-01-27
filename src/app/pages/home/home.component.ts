@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { NgFor, JsonPipe } from '@angular/common';
+import { NgFor, JsonPipe, NgIf } from '@angular/common';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import {Task} from '../../models/task.model';
 
 @Component({
   selector: 'app-home',
-  imports: [NgFor, JsonPipe],
+  imports: [NgFor, JsonPipe, NgIf, ReactiveFormsModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -19,11 +20,23 @@ export class HomeComponent {
 
   ]);
 
-  changeHandler(e: Event) {
-    const input = e.target as HTMLInputElement;
-    const newTask = input.value;
+  newTaskCtrl = new FormControl('', {
+    nonNullable: true,
+    validators: [
+      Validators.required,
+    ]
+  });
 
-    this.addTask(newTask);
+  changeHandler() {
+    if(this.newTaskCtrl.valid) {
+      const value = this.newTaskCtrl.value.trim();
+      if(value !== '') {
+        this.addTask(value);
+        this.newTaskCtrl.setValue('');
+      }
+      
+    }
+    
     
   }
 

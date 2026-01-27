@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { NgFor } from '@angular/common';
+import { NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-labs',
-  imports: [NgFor],
+  imports: [NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, ReactiveFormsModule],
   templateUrl: './labs.component.html',
   styleUrl: './labs.component.css'
 })
@@ -14,10 +15,28 @@ export class LabsComponent {
   age = 25;
   disabled = true;
   img = 'https://w3schools.com/howto/img_avatar.png';
-  person = {
-    name: 'Fernando',
-    age: '25',
+  person = signal({
+    name: 'Fer',
+    age: 25,
     avatar: 'https://w3schools.com/howto/img_avatar.png'
+  });
+
+  colorCtrl = new FormControl();
+  widthCtrl = new FormControl(50, {
+    nonNullable: true
+  });
+  nameCtrl = new FormControl('fernando', {
+    nonNullable: true,
+    validators: [
+      Validators.required,
+      Validators.minLength(3)
+    ]
+  });
+
+  constructor() {
+    this.colorCtrl.valueChanges.subscribe(value => {
+      console.log(value);
+    })
   }
 
 
@@ -34,6 +53,28 @@ export class LabsComponent {
   keyDownHandler(e: KeyboardEvent) {
     const input = e.target as HTMLInputElement;
     console.log(input.value)
+  }
+
+  changeAge(e: Event) {
+    const input = e.target as HTMLInputElement;
+    const newValue = input.value;
+    this.person.update(prevState => {
+      return {
+        ...prevState,
+        age: parseInt(newValue, 10)
+      }
+    })
+  }
+
+  changeName(e: Event) {
+    const input = e.target as HTMLInputElement;
+    const newValue = input.value;
+    this.person.update(prevState => {
+      return {
+        ...prevState,
+        name: newValue
+      }
+    })
   }
 
 }
