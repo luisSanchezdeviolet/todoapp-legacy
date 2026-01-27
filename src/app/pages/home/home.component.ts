@@ -67,4 +67,39 @@ export class HomeComponent {
       })
     })
   }
+
+  updateTaskEditingMode(i: number) {
+    this.tasks.update((tasks) => { 
+      return tasks.map((task, position) => {
+        if(position === i) {
+          return {
+            ...task,
+            editing: true
+          }
+        }
+        return {
+          ...task,
+          editing: false
+        };
+      })
+    })
+  }
+
+
+  updateTaskText(i: number, event: Event) {
+    const input = event.target as HTMLInputElement;
+    this.tasks.update((tasks) => { 
+      return tasks.map((task, position) => {
+        if(position === i) {
+          return {
+            ...task,
+            title: input.value,
+            editing: false
+          }
+        }
+        return task;
+      })
+    })
+  }
+
 }
