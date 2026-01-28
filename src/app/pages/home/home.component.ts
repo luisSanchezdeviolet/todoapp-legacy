@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal, effect } from '@angular/core';
 import { NgFor, JsonPipe, NgIf } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -20,12 +20,37 @@ export class HomeComponent {
 
   ]);
 
+  filter = signal<'all' | 'pending' | 'completed'>('all');
+  taskByFilter = computed(() => {
+    const filter = this.filter();
+    const tasks = this.tasks();
+
+    if(filter === 'pending') {
+      return tasks.filter(task => !task.completed)
+    }
+
+    if(filter === 'completed') {
+      return tasks.filter(task => task.completed)
+    }
+    
+    return tasks;
+
+  })
+
   newTaskCtrl = new FormControl('', {
     nonNullable: true,
     validators: [
       Validators.required,
     ]
   });
+
+
+  constructor() {
+    effect(() => {
+      const tasks = this.tasks();
+      localStorage.setItem('tasks', JSON.stringify(tasks))
+    })
+  }
 
   changeHandler() {
     if(this.newTaskCtrl.valid) {
@@ -100,6 +125,11 @@ export class HomeComponent {
         return task;
       })
     })
+  }
+
+
+  changeFilter(filter: 'all' | 'pending' | 'completed') {
+    this.filter.set(filter);
   }
 
 }
