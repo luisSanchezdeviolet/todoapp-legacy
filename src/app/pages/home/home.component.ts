@@ -1,12 +1,12 @@
 import { Component, computed, signal, effect, Injector, inject } from '@angular/core';
-import { NgFor, JsonPipe, NgIf } from '@angular/common';
+import { JsonPipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import {Task} from '../../models/task.model';
 
 @Component({
   selector: 'app-home',
-  imports: [NgFor, JsonPipe, NgIf, ReactiveFormsModule],
+  imports: [JsonPipe, ReactiveFormsModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
